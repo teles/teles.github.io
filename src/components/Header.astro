@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import avatar from '../assets/avatar.png';
+import Icon from './Icon.astro';
+
+interface Props {
+  name: string;
+  /** Section the page belongs to. */
+  current?: 'projects' | 'blog' | 'about';
+  github?: string;
+}
+const { name, current, github } = Astro.props;
+const links = [
+  { key: 'projects', href: '/projects/', label: 'Projects' },
+  { key: 'blog', href: '/blog/', label: 'Blog' },
+  { key: 'about', href: '/about/', label: 'About' },
+];
+const here = Astro.url.pathname;
+---
+
+<header class="wrap site-header">
+  <a class="brand" href="/" aria-label={`${name}, home`}>
+    <span class="avatar" style="width: 44px; height: 44px;">
+      <Image src={avatar} alt="" width={96} loading="eager" />
+    </span>
+    <span class="hide-s">{name}</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    {
+      links.map((item) => (
+        <a
+          class="nav-link"
+          href={item.href}
+          aria-current={here === item.href ? 'page' : current === item.key ? 'true' : undefined}
+        >
+          {item.label}
+        </a>
+      ))
+    }
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to the dark theme">
+      <Icon name="moon" size={20} class="moon" />
+      <Icon name="sun" size={20} class="sun" />
+    </button>
+    {github && <a class="btn btn--sm hide-s" href={github}>GitHub</a>}
+  </nav>
+</header>

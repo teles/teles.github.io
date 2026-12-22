@@ -1,0 +1,65 @@
+---
+import CareerStrip from '../components/CareerStrip.astro';
+import Icon from '../components/Icon.astro';
+import ProjectTile from '../components/ProjectTile.astro';
+import SpinGame from '../components/SpinGame.astro';
+import Base from '../layouts/Base.astro';
+import { formatDate, getPosts, getProfile, getProjects, getRoles, postPath } from '../lib/content';
+import { projectListNode } from '../lib/schema';
+
+const profile = (await getProfile()).data;
+const projects = await getProjects();
+const shelf = projects.filter((project) => project.data.shelf);
+const game = projects.filter((project) => project.data.spin);
+const roles = await getRoles();
+const posts = (await getPosts()).slice(0, 3);
+---
+
+<Base title={`${profile.name} · ${profile.hero.title}`} graph={[projectListNode('Projects on the shelf', shelf)]}>
+  <div class="wrap hero">
+    <div class="hero-text">
+      <h1>{profile.hero.title}</h1>
+      <p class="lead">{profile.hero.lead}</p>
+    </div>
+    <SpinGame projects={game} />
+  </div>
+
+  <section class="wrap section" id="projects" aria-label="Projects">
+    <div class="shelf">
+      {shelf.map((project) => <ProjectTile project={project} size={project.data.shelf} />)}
+    </div>
+    <a class="btn more--plain" href="/projects/">See all projects</a>
+  </section>
+
+  <CareerStrip title={profile.career.title} lead={profile.career.lead} roles={roles} />
+
+  {
+    posts.length > 0 && (
+      <section class="wrap section" aria-labelledby="blog-title">
+        <div class="section-head">
+          <h2 class="h2" id="blog-title">
+            From the blog
+          </h2>
+          <a class="more" href="/blog/">
+            All posts
+            <Icon name="right" />
+          </a>
+        </div>
+        <div class="post-cards">
+          {posts.map((post) => (
+            <article class="tile post-card" data-color="surface">
+              <span class="cap label">
+                {formatDate(post.data.date)} · {post.data.lang}
+              </span>
+              <h3 lang={post.data.lang}>
+                <a class="main" href={postPath(post)}>
+                  {post.data.title}
+                </a>
+              </h3>
+            </article>
+          ))}
+        </div>
+      </section>
+    )
+  }
+</Base>

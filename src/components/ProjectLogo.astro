@@ -1,0 +1,22 @@
+---
+/**
+ * A project's logo, as a small badge.
+ * - mark: a drawing with no background, shown on a white plate
+ * - wide: a wordmark, shown on a wider white plate
+ * - icon: an app icon that already has its own background, shown as it is
+ * The project name is always next to it, so the image is decorative (empty alt).
+ */
+import { Image } from 'astro:assets';
+import type { Project } from '../lib/content';
+
+interface Props {
+  logo: NonNullable<Project['data']['logo']>;
+  /** Height in pixels. */
+  size?: number;
+}
+const { logo, size = 44 } = Astro.props;
+---
+
+<span class:list={['logo', `logo--${logo.shape}`]} style={`--logo: ${size}px;`}>
+  <Image src={logo.src} alt="" height={size * 3} loading="lazy" />
+</span>

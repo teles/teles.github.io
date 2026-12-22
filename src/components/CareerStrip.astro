@@ -1,0 +1,41 @@
+---
+import Icon from './Icon.astro';
+import { roleYears, type Role } from '../lib/content';
+
+interface Props {
+  title: string;
+  lead: string;
+  roles: Role[];
+}
+const { title, lead, roles } = Astro.props;
+---
+
+<section class="wrap section" aria-labelledby="career-title">
+  <div class="section-head">
+    <h2 class="h2" id="career-title">{title}</h2>
+    <a class="more" href="/about/">
+      The full story
+      <Icon name="right" />
+    </a>
+  </div>
+  <p class="lead lead--s">{lead}</p>
+  <ol class="car">
+    {
+      roles.map((role) => {
+        const now = !role.data.end;
+        return (
+          <li class={now ? 'car-now' : undefined}>
+            <div class="when">
+              <span class="years" data-chip={role.data.color}>
+                {roleYears(role)}
+              </span>
+              {now && <span class="cap">Now</span>}
+            </div>
+            <h3>{role.data.company}</h3>
+            <p>{role.data.role}</p>
+          </li>
+        );
+      })
+    }
+  </ol>
+</section>

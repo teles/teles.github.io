@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import ProjectLogo from './ProjectLogo.astro';
+import Specimen from './Specimen.astro';
+import { projectPath, type Project } from '../lib/content';
+
+interface Props {
+  project: Project;
+  size?: 'big' | 'small' | 'mini';
+  [attribute: `data-${string}`]: string | undefined;
+}
+const { project, size = 'small', ...attributes } = Astro.props;
+const data = project.data;
+const href = projectPath(project);
+const shot = size === 'big' ? data.screenshot : undefined;
+const shape = shot ? 'big' : size === 'big' ? 'small' : size;
+---
+
+<article class:list={['tile', `tile--${shape}`]} data-color={data.color} data-pattern={data.pattern} {...attributes}>
+  {
+    shot ? (
+      <>
+        <div class="text">
+          <div class="tile-head">
+            <span class="cap label">{data.kind}</span>
+            {data.logo && <ProjectLogo logo={data.logo} size={48} />}
+          </div>
+          <h3>
+            <a class="main" href={href}>
+              {data.title}
+            </a>
+          </h3>
+          <p class="desc">{data.summary}</p>
+          {data.url && (
+            <a class="ext" href={data.url}>
+              {data.linkLabel ?? 'Open'}
+              <Icon name="arrow" />
+            </a>
+          )}
+        </div>
+        <div class="pic" style={shot.first ? 'order: -1;' : undefined}>
+          <div class="shot">
+            <Image
+              src={shot.src}
+              alt={shot.alt}
+              widths={[480, 960]}
+              sizes="(max-width: 700px) 90vw, 420px"
+              style={`object-position: ${shot.position};`}
+            />
+          </div>
+        </div>
+      </>
+    ) : (
+      <>
+        <div class="tile-head">
+          <span class="cap label">{data.kind}</span>
+          {data.logo && <ProjectLogo logo={data.logo} />}
+        </div>
+        <h3>
+          <a class="main" href={href}>
+            {data.title}
+          </a>
+        </h3>
+        <p class="desc">{data.summary}</p>
+        {data.specimen && (
+          <div class="specimen">
+            <Specimen {...data.specimen} />
+          </div>
+        )}
+        {data.url && (
+          <a class="ext" href={data.url} style={data.specimen ? undefined : 'margin-top: auto;'}>
+            {data.linkLabel ?? 'Open'}
+            <Icon name="arrow" />
+          </a>
+        )}
+      </>
+    )
+  }
+</article>

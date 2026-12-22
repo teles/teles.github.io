@@ -1,0 +1,92 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry, render } from 'astro:content';
+import avatar from '../../assets/avatar.png';
+import Icon from '../../components/Icon.astro';
+import ProjectLogo from '../../components/ProjectLogo.astro';
+import Base from '../../layouts/Base.astro';
+import { formatDate, getPosts, getProfile, isoDate, postPath, projectPath, readingTime, type Post } from '../../lib/content';
+import { ids, postNode } from '../../lib/schema';
+import { SITE } from '../../site.config';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const data = post.data;
+const profile = (await getProfile()).data;
+const { Content } = await render(post);
+const project = data.project ? await getEntry(data.project) : undefined;
+---
+
+<Base
+  title={data.title}
+  description={data.description}
+  current="blog"
+  lang={data.lang}
+  mainEntity={ids.post(post)}
+  breadcrumbs={[
+    { name: 'Blog', path: '/blog/' },
+    { name: data.title, path: postPath(post) },
+  ]}
+  graph={[postNode(post, profile.blog.title, project)]}
+  ogType="article"
+  published={data.date}
+  modified={data.updated ?? data.date}
+>
+  <article class="wrap wrap--narrow stack post">
+    <a class="back" href="/blog/" lang={SITE.lang}>
+      <Icon name="left" />
+      Blog
+    </a>
+    <p class="cap post-meta" lang={SITE.lang}>
+      <time datetime={isoDate(data.date)}>{formatDate(data.date)}</time> · {readingTime(post.body)} min read · {data.lang}
+    </p>
+    <h1>{data.title}</h1>
+
+    <div class="prose prose--post">
+      <Content />
+    </div>
+
+    {
+      project && (
+        <div class="tile card" data-color="surface" lang={SITE.lang}>
+          <span class="lead">
+            {project.data.logo && <ProjectLogo logo={project.data.logo} size={52} />}
+            <span class="text">
+              <span class="cap label">The project</span>
+              <a class="main" href={projectPath(project)}>
+                {project.data.title}
+              </a>
+              <span class="desc">{project.data.summary}</span>
+            </span>
+          </span>
+          <Icon name="right" size={28} />
+        </div>
+      )
+    }
+
+    {
+      data.devto && (
+        <p lang={SITE.lang} style="color: var(--text2);">
+          Also published on <a href={data.devto}>dev.to</a>.
+        </p>
+      )
+    }
+
+    <div class="byline" lang={SITE.lang}>
+      <span class="avatar" style="width: 64px; height: 64px;">
+        <Image src={avatar} alt="" width={128} />
+      </span>
+      <span class="text">
+        <b>Written by {profile.name}</b>
+        <span>Software engineer since {profile.since}.</span>
+      </span>
+    </div>
+  </article>
+</Base>

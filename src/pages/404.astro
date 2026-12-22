@@ -1,0 +1,19 @@
+---
+import Icon from '../components/Icon.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found" description="This page is not on the shelf." noindex>
+  <div class="wrap lost">
+    <span class="cap label">404</span>
+    <h1 class="title-xl">That page does not exist. Yet.</h1>
+    <p class="lead">It may have moved when the site was rebuilt. The projects and the blog are still here.</p>
+    <div class="btn-row">
+      <a class="btn" href="/projects/">
+        See the projects
+        <Icon name="right" />
+      </a>
+      <a class="btn btn--ghost" href="/">Go home</a>
+    </div>
+  </div>
+</Base>

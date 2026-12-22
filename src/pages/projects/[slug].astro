@@ -1,0 +1,179 @@
+---
+import { getImage, Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Icon from '../../components/Icon.astro';
+import Base from '../../layouts/Base.astro';
+import { getProjects, projectPath, type Project } from '../../lib/content';
+import { abs, ids, projectNode } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project, index) => ({
+    params: { slug: project.id },
+    props: { project, next: projects[(index + 1) % projects.length] },
+  }));
+}
+
+interface Props {
+  project: Project;
+  next: Project;
+}
+const { project, next } = Astro.props;
+const data = project.data;
+const { Content } = await render(project);
+const hasBody = Boolean(project.body?.trim());
+const picture = data.screenshot ?? data.cover;
+const shared = picture ? await getImage({ src: picture.src, width: 1200 }) : undefined;
+const ratio = picture ? `${picture.src.width} / ${picture.src.height}` : undefined;
+const links = [
+  ...(data.url ? [{ label: data.linkLabel === 'GitHub' || !data.linkLabel ? 'Open the project' : `Open ${data.linkLabel}`, url: data.url }] : []),
+  ...(data.repo && data.repo !== data.url ? [{ label: 'Source on GitHub', url: data.repo }] : []),
+  ...data.links,
+];
+---
+
+<Base
+  title={`${data.title} · ${data.kind}`}
+  description={data.description ?? data.summary}
+  current="projects"
+  mainEntity={ids.project(project)}
+  breadcrumbs={[
+    { name: 'Projects', path: '/projects/' },
+    { name: data.title, path: projectPath(project) },
+  ]}
+  graph={[projectNode(project, shared ? abs(shared.src) : undefined)]}
+  ogImage={shared?.src}
+>
+  <article class="wrap section">
+    <a class="back" href="/projects/">
+      <Icon name="left" />
+      All projects
+    </a>
+
+    <header class="project-hero" data-color={data.color === 'surface' ? 'surface' : data.color}>
+      <div class="top">
+        <div class="text">
+          <span class="cap">{data.kind}</span>
+          <h1 class="title-xl">{data.title}</h1>
+          <p class="tagline">{data.description ?? data.summary}</p>
+        </div>
+        {
+          links.length > 0 && (
+            <div class="btn-row">
+              {links.map((item, index) => (
+                <a class:list={['btn', index > 0 && 'btn--ghost']} href={item.url}>
+                  {item.label}
+                  <Icon name="arrow" />
+                </a>
+              ))}
+            </div>
+          )
+        }
+      </div>
+      {
+        picture && (
+          <div class:list={['shot', 'shot--hero', !data.screenshot && 'shot--cover']} style={`--ratio: ${ratio};`}>
+            <Image
+              src={picture.src}
+              alt={picture.alt}
+              widths={[640, 1040, 1440]}
+              sizes="(max-width: 1120px) 92vw, 976px"
+              loading="eager"
+              style={data.screenshot ? `object-position: ${data.screenshot.position};` : undefined}
+            />
+          </div>
+        )
+      }
+    </header>
+
+    {
+      data.facts.length > 0 && (
+        <dl class="facts">
+          {data.facts.map((fact) => (
+            <div class="fact">
+              <dt class="cap">{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
+
+    {
+      hasBody && (
+        <section class="split" aria-labelledby="body-title">
+          <h2 class="h2 h2--m" id="body-title">
+            {data.bodyTitle}
+          </h2>
+          <div class="prose">
+            <Content />
+          </div>
+        </section>
+      )
+    }
+
+    {
+      data.features.length > 0 && (
+        <>
+          <h2 class="h2 h2--m">What it does</h2>
+          <div class="features">
+            {data.features.map((feature) => (
+              <div class="feature" data-color={feature.color}>
+                <h3>{feature.title}</h3>
+                <p>{feature.text}</p>
+              </div>
+            ))}
+          </div>
+        </>
+      )
+    }
+
+    {
+      data.gallery.length > 0 && (
+        <div class="gallery">
+          {data.gallery.map((item) => (
+            <figure>
+              <Image src={item.src} alt={item.alt} widths={[400, 654]} sizes="(max-width: 700px) 90vw, 518px" />
+              <figcaption>{item.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )
+    }
+
+    {
+      data.cta && (
+        <section class="banner" data-color="strong" aria-label={data.cta.title}>
+          <div class="text">
+            <h2>{data.cta.title}</h2>
+            <p>{data.cta.text}</p>
+          </div>
+          <div class="btn-row">
+            {data.cta.links.map((item, index) => (
+              <a class:list={['btn', index > 0 && 'btn--ghost']} href={item.url}>
+                {item.label}
+                <Icon name="arrow" />
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      data.tags.length > 0 && (
+        <ul class="tags" aria-label="Topics">
+          {data.tags.map((tag) => <li>{tag}</li>)}
+        </ul>
+      )
+    }
+
+    <a class="tile next" data-color="surface" href={projectPath(next)}>
+      <span class="text">
+        <span class="cap label">Next project</span>
+        <span class="name">{next.data.title}</span>
+      </span>
+      <Icon name="right" size={32} />
+    </a>
+  </article>
+</Base>

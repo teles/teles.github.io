@@ -1,0 +1,80 @@
+---
+/**
+ * The line-up game in the home hero: three strips slide past a frame and the
+ * visitor stops them one by one. Three of the same colour is a real project.
+ * A project joins the game when its Markdown file has a `spin` line.
+ */
+import { Image } from 'astro:assets';
+import avatar from '../assets/avatar.png';
+import Icon from './Icon.astro';
+import { projectPath, type Project } from '../lib/content';
+
+interface Props {
+  projects: Project[];
+}
+const { projects } = Astro.props;
+const count = projects.length;
+// One extra project on the left and two on the right, so the strip never shows a gap.
+const cells = count ? [count - 1, ...projects.map((_, index) => index), 0, 1 % count] : [];
+const start = [2, 4, 5].map((position) => 1 + ((position - 1) % Math.max(count, 1)));
+const shift = (position: number) => `translateX(${(15 - 70 * position).toFixed(2)}%)`;
+const items = projects.map((project) => ({ name: project.data.title, href: projectPath(project) }));
+const bands = [
+  { key: 'top', text: (project: Project) => project.data.kind },
+  { key: 'mid', text: (project: Project) => project.data.title },
+  { key: 'bot', text: (project: Project) => project.data.spin },
+];
+---
+
+{
+  count >= 3 && (
+    <div
+      class="spin"
+      data-spin
+      data-items={JSON.stringify(items)}
+      data-start={JSON.stringify(start)}
+      style={`--spin-end: ${15 - 70 * (count + 1)}%;`}
+    >
+      <span class="spin-halo" aria-hidden="true" />
+      <Image class="spin-face" src={avatar} alt="" width={256} loading="eager" />
+      <section class="spin-panel" aria-labelledby="spin-title">
+        <div>
+          <span class="cap label">Pick one up</span>
+          <h2 id="spin-title">Line up a project</h2>
+        </div>
+        <div class="spin-window" aria-hidden="true">
+          {bands.map((band, index) => (
+            <div class={`spin-band spin-band--${band.key}`}>
+              <div class="spin-track" style={`transform: ${shift(start[index])};`}>
+                {cells.map((cell) => (
+                  <div class:list={['spin-cell', band.key === 'top' && 'cap']} data-color={projects[cell].data.color}>
+                    {band.text(projects[cell])}
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+          <div class="spin-dim" style="left: 0;" />
+          <div class="spin-dim" style="right: 0;" />
+          <div class="spin-frame" />
+        </div>
+        <p class="spin-status" role="status" data-spin-status>
+          Hit Spin, then stop each strip when the colors line up inside the frame.
+        </p>
+        <div class="spin-actions">
+          <button type="button" class="btn" data-spin-act>
+            Spin
+          </button>
+          <a class="btn btn--ghost" data-spin-win href={items[0].href} hidden>
+            Open <span data-spin-win-name>{items[0].name}</span>
+            <Icon name="arrow" />
+          </a>
+        </div>
+      </section>
+    </div>
+  )
+}
+
+<script>
+  import '../scripts/spin.ts';
+</script>

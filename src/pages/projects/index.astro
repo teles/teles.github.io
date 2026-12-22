@@ -1,0 +1,80 @@
+---
+import ProjectTile from '../../components/ProjectTile.astro';
+import Base from '../../layouts/Base.astro';
+import { getProfile, getProjects } from '../../lib/content';
+import { projectListNode } from '../../lib/schema';
+
+const profile = (await getProfile()).data;
+const projects = await getProjects();
+const kinds = [...new Set(projects.map((project) => project.data.kind))].sort();
+const searchable = (project: (typeof projects)[number]) =>
+  [project.data.title, project.data.kind, project.data.summary, ...project.data.tags].join(' ').toLowerCase();
+---
+
+<Base
+  title={profile.projects.title}
+  description={`${profile.projects.lead} ${projects.length} projects by ${profile.name}.`}
+  current="projects"
+  pageType="CollectionPage"
+  breadcrumbs={[{ name: 'Projects', path: '/projects/' }]}
+  graph={[projectListNode('All projects', projects)]}
+>
+  <div class="wrap section">
+    <div class="page-head">
+      <h1 class="title-xl">{profile.projects.title}</h1>
+      <p class="lead">{profile.projects.lead}</p>
+    </div>
+
+    <!-- A plain form for people, and a WebMCP tool for AI agents: the tool*
+         attributes let an agent in the browser fill and submit it. -->
+    <form
+      class="filter"
+      action="/projects/"
+      method="get"
+      role="search"
+      aria-label="Filter projects"
+      data-project-filter
+      toolname="filter_projects"
+      tooldescription="Filter the list of projects shown on this page by kind and by keyword. Returns the names of the projects that match."
+      toolautosubmit
+    >
+      <label>
+        <span class="cap">Kind</span>
+        <select name="kind" toolparamdescription="Kind of project to show, for example App or Library. Leave empty to show every kind.">
+          <option value="">All kinds</option>
+          {kinds.map((kind) => <option value={kind}>{kind}</option>)}
+        </select>
+      </label>
+      <label>
+        <span class="cap">Search</span>
+        <input
+          type="search"
+          name="q"
+          autocomplete="off"
+          toolparamdescription="Keyword to look for in project names, summaries and tags. Leave empty to skip."
+        />
+      </label>
+      <button type="submit" class="btn btn--sm">Filter</button>
+      <p class="filter-status" role="status" data-filter-status>{projects.length} projects</p>
+    </form>
+
+    <div class="grid">
+      {
+        projects.map((project) => (
+          <ProjectTile
+            project={project}
+            size="small"
+            data-project={project.id}
+            data-kind={project.data.kind}
+            data-title={project.data.title}
+            data-search={searchable(project)}
+          />
+        ))
+      }
+    </div>
+  </div>
+</Base>
+
+<script>
+  import '../../scripts/project-filter.ts';
+</script>

@@ -1,0 +1,50 @@
+---
+/** The small drawing at the bottom of a project tile. */
+interface Props {
+  type: 'chip' | 'stars' | 'meter' | 'park' | 'boop';
+  text?: string;
+  value?: number;
+}
+const { type, text, value } = Astro.props;
+---
+
+{type === 'chip' && <span class="chip">{text}</span>}
+{
+  type === 'stars' && (
+    <span class="stars">
+      <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" />
+      </svg>
+      <b>{value}</b>
+      <span>
+        stars on<br />GitHub
+      </span>
+    </span>
+  )
+}
+{
+  type === 'meter' && (
+    <span class="meter" aria-hidden="true">
+      {Array.from({ length: 8 }, (_, index) => <i class={index < 5 ? 'on' : undefined} />)}
+    </span>
+  )
+}
+{
+  type === 'park' && (
+    <svg aria-hidden="true" width="132" height="50" viewBox="0 0 132 50" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="2" y="26" width="36" height="18" rx="6" />
+      <rect x="94" y="26" width="36" height="18" rx="6" />
+      <rect x="48" y="12" width="36" height="18" rx="6" fill="currentColor" transform="rotate(-16 66 21)" />
+      <path d="M2 48h128" stroke-dasharray="1 7" />
+    </svg>
+  )
+}
+{
+  type === 'boop' && (
+    <svg aria-hidden="true" width="84" height="56" viewBox="0 0 84 56" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+      <circle cx="28" cy="28" r="24" />
+      <circle cx="28" cy="28" r="9" fill="var(--coral)" />
+      <path d="M62 14l9-5M65 28h12M62 42l9 5" />
+    </svg>
+  )
+}

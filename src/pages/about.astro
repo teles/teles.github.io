@@ -1,0 +1,127 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import avatar from '../assets/avatar.png';
+import Icon from '../components/Icon.astro';
+import Base from '../layouts/Base.astro';
+import { getProfile, getRoles, roleSpan } from '../lib/content';
+import { ids } from '../lib/schema';
+
+const entry = await getProfile();
+const profile = entry.data;
+const { Content: Intro } = await render(entry);
+const roles = await Promise.all(
+  (await getRoles()).map(async (role) => ({
+    role,
+    Content: (await render(role)).Content,
+    hasBody: Boolean(role.body?.trim()),
+  })),
+);
+const linkedin = profile.social.find((item) => item.label === 'LinkedIn');
+const github = profile.social.find((item) => item.label === 'GitHub');
+---
+
+<Base
+  title={`About: ${profile.about.title.replace(/\.$/, '')}`}
+  description={`${profile.name} is a ${profile.jobTitle} at ${profile.employer}, in tech since ${profile.since}. The full trajectory, job by job.`}
+  current="about"
+  pageType="ProfilePage"
+  mainEntity={ids.person}
+  breadcrumbs={[{ name: 'About', path: '/about/' }]}
+>
+  <div class="wrap section">
+    <div class="about-head">
+      <div class="text">
+        <span class="cap label">About</span>
+        <h1 class="title-xl">{profile.about.title}</h1>
+        <div class="lead"><Intro /></div>
+        <div class="btn-row">
+          {
+            linkedin && (
+              <a class="btn" href={linkedin.url}>
+                LinkedIn
+                <Icon name="arrow" />
+              </a>
+            )
+          }
+          {
+            github && (
+              <a class="btn btn--ghost" href={github.url}>
+                GitHub
+                <Icon name="arrow" />
+              </a>
+            )
+          }
+        </div>
+      </div>
+      <span class="avatar" style="width: 240px; height: 240px;">
+        <Image src={avatar} alt={`${profile.name}, drawn as a cartoon with a coral cap`} width={480} loading="eager" />
+      </span>
+    </div>
+
+    {
+      profile.about.highlights.length > 0 && (
+        <div class="stats">
+          {profile.about.highlights.map((item) => (
+            <div class="stat" data-color={item.color}>
+              <b>{item.value}</b>
+              <span>{item.text}</span>
+            </div>
+          ))}
+        </div>
+      )
+    }
+
+    <h2 class="h2 h2--m" style="padding-top: 36px;">Trajectory</h2>
+    <ol class="roles">
+      {
+        roles.map(({ role, Content, hasBody }) => (
+          <li class="role" style={`--dot: var(--${role.data.color});`}>
+            <div class="side">
+              <span class="years" data-chip={role.data.color}>
+                {roleSpan(role)}
+              </span>
+              <span class="company">{role.data.company}</span>
+            </div>
+            <div class="main-col">
+              <h3>{role.data.role}</h3>
+              {hasBody && (
+                <div class="prose">
+                  <Content />
+                </div>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    {
+      profile.education.map((item) => (
+        <div class="role role--edu">
+          <div class="side">
+            <span class="years" data-chip="blue">
+              {item.years}
+            </span>
+            <span class="cap label">Education</span>
+          </div>
+          <div class="main-col" style="gap: 4px;">
+            <span class="school">{item.school}</span>
+            <span style="color: var(--text2);">{item.text}</span>
+          </div>
+        </div>
+      ))
+    }
+
+    <section class="banner" data-color="strong" style="margin-top: 16px;" aria-labelledby="shelf-title">
+      <div class="text">
+        <h2 id="shelf-title">{profile.about.shelf.title}</h2>
+        <p>{profile.about.shelf.text}</p>
+      </div>
+      <a class="btn" href="/projects/">
+        See the projects
+        <Icon name="right" />
+      </a>
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,89 @@
+---
+import Icon from '../../components/Icon.astro';
+import Base from '../../layouts/Base.astro';
+import { formatDate, getPosts, getProfile, isoDate, postPath, readingTime } from '../../lib/content';
+import { blogNode, ids } from '../../lib/schema';
+
+const profile = (await getProfile()).data;
+const posts = await getPosts();
+const [latest, ...earlier] = posts;
+const devto = profile.social.find((item) => item.label === 'dev.to');
+---
+
+<Base
+  title={profile.blog.title}
+  description={profile.blog.lead}
+  current="blog"
+  pageType="CollectionPage"
+  mainEntity={ids.blog}
+  breadcrumbs={[{ name: 'Blog', path: '/blog/' }]}
+  graph={[blogNode(profile, posts)]}
+>
+  <div class="wrap section">
+    <div class="page-head">
+      <h1 class="title-xl">{profile.blog.title}</h1>
+      <p class="lead">{profile.blog.lead}</p>
+    </div>
+
+    {
+      latest ? (
+        <article class="tile post-feature" data-color="blue">
+          <div class="text">
+            <span class="cap">
+              Latest · {formatDate(latest.data.date)} · {readingTime(latest.body)} min read · {latest.data.lang}
+            </span>
+            <h2 lang={latest.data.lang}>
+              <a class="main" href={postPath(latest)}>
+                {latest.data.title}
+              </a>
+            </h2>
+            <p class="excerpt" lang={latest.data.lang}>
+              {latest.data.description}
+            </p>
+            <span class="more" aria-hidden="true">
+              Read the post
+              <Icon name="right" />
+            </span>
+          </div>
+          {latest.data.snippet && (
+            <div class="side">
+              <pre class="code"><code>{latest.data.snippet.trimEnd()}</code></pre>
+            </div>
+          )}
+        </article>
+      ) : (
+        <p class="lead">Nothing here yet. The first post is on its way.</p>
+      )
+    }
+
+    {
+      earlier.length > 0 && (
+        <>
+          <h2 class="h2 h2--m" style="padding-top: 28px;">
+            Earlier posts
+          </h2>
+          {earlier.map((post) => (
+            <article class="tile post-row" data-color="surface">
+              <time datetime={isoDate(post.data.date)}>{isoDate(post.data.date)}</time>
+              <h3 lang={post.data.lang}>
+                <a class="main" href={postPath(post)}>
+                  {post.data.title}
+                </a>
+              </h3>
+              <span class="cap label">{post.data.lang}</span>
+            </article>
+          ))}
+        </>
+      )
+    }
+
+    {
+      devto && (
+        <a class="more more--plain" href={devto.url} style="text-decoration: underline;">
+          Also on dev.to
+          <Icon name="arrow" />
+        </a>
+      )
+    }
+  </div>
+</Base>

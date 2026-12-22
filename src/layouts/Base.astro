@@ -1,0 +1,153 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import avatar from '../assets/avatar.png';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { getProfile, getRoles } from '../lib/content';
+import { abs, breadcrumbNode, jsonLd, pageNode, personNode, websiteNode } from '../lib/schema';
+import { SITE } from '../site.config';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Section highlighted in the menu. */
+  current?: 'projects' | 'blog' | 'about';
+  /** Language of the main content. The interface is always in English. */
+  lang?: string;
+  /** schema.org type of the page: WebPage, CollectionPage, ProfilePage… */
+  pageType?: string;
+  /** @id of the thing the page is about, when it is not the person. */
+  mainEntity?: string;
+  /** Trail after "Home". The last item is this page. */
+  breadcrumbs?: { name: string; path: string }[];
+  /** Extra schema.org nodes for this page. */
+  graph?: Record<string, unknown>[];
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  published?: Date;
+  modified?: Date;
+  /** Keeps the page out of search results. */
+  noindex?: boolean;
+}
+
+const {
+  title,
+  current,
+  lang = SITE.lang,
+  pageType,
+  mainEntity,
+  breadcrumbs = [],
+  graph = [],
+  ogType = 'website',
+  ogImage,
+  published,
+  modified,
+  noindex = false,
+} = Astro.props;
+
+const profile = (await getProfile()).data;
+const roles = await getRoles();
+const description = Astro.props.description ?? profile.description;
+const path = Astro.url.pathname;
+const url = abs(path);
+const home = path === '/';
+const fullTitle = home ? title : `${title} · ${profile.name}`;
+const image = abs(ogImage ?? SITE.ogImage);
+const face = await getImage({ src: avatar, width: 600 });
+const github = profile.social.find((item) => item.label === 'GitHub')?.url;
+const trail = breadcrumbs.length ? [{ name: 'Home', path: '/' }, ...breadcrumbs] : [];
+
+const structured = jsonLd([
+  websiteNode(profile),
+  personNode(profile, roles, abs(face.src)),
+  pageNode({
+    type: pageType,
+    path,
+    title: fullTitle,
+    description,
+    lang,
+    mainEntity,
+    hasBreadcrumb: trail.length > 0,
+    published,
+    modified,
+  }),
+  ...(trail.length ? [breadcrumbNode(path, trail)] : []),
+  ...graph,
+]);
+---
+
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={profile.name} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Site summary for language models" />
+    <meta name="theme-color" content="#F5ECC2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:locale" content={lang === 'pt-BR' ? 'pt_BR' : 'en_US'} />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    {modified && <meta property="article:modified_time" content={modified.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script is:inline>
+      // Sets the theme before the first paint, so the page never flashes.
+      (function () {
+        var theme;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch (error) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <script is:inline type="application/ld+json" set:html={structured} />
+    {
+      import.meta.env.PROD && SITE.gtmId && (
+        <script is:inline define:vars={{ gtmId: SITE.gtmId, host: new URL(SITE.url).hostname }}>
+          // Analytics only on the real site, never on localhost or a preview copy.
+          (function (w, d, s, l, i) {
+            if (w.location.hostname !== host) return;
+            w[l] = w[l] || [];
+            w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+            var f = d.getElementsByTagName(s)[0];
+            var j = d.createElement(s);
+            j.async = true;
+            j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i;
+            f.parentNode.insertBefore(j, f);
+          })(window, document, 'script', 'dataLayer', gtmId);
+        </script>
+      )
+    }
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header name={profile.name} current={current} github={github} />
+    <main id="main" lang={lang !== SITE.lang ? lang : undefined}>
+      <slot />
+    </main>
+    <Footer name={profile.name} text={profile.footer} links={profile.social} />
+    <script>
+      import '../scripts/theme.ts';
+      import '../scripts/webmcp.ts';
+    </script>
+  </body>
+</html>

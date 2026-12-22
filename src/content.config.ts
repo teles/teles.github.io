@@ -73,6 +73,12 @@ const projects = defineCollection({
       linkLabel: z.string().optional(),
       repo: z.string().url().optional(),
       links: z.array(link).default([]),
+      /**
+       * The project's logo, shown as a badge on tiles and on the project page.
+       * shape: mark = a drawing with no background (goes on a white plate),
+       * wide = a wordmark, icon = an app icon that has its own background.
+       */
+      logo: z.object({ src: image(), shape: z.enum(['mark', 'wide', 'icon']).default('mark') }).optional(),
       /** The small drawing at the bottom of a tile. */
       specimen: z
         .object({

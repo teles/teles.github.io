@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
+import ProjectLogo from './ProjectLogo.astro';
 import Specimen from './Specimen.astro';
 import { projectPath, type Project } from '../lib/content';
 
@@ -21,7 +22,10 @@ const shape = shot ? 'big' : size === 'big' ? 'small' : size;
     shot ? (
       <>
         <div class="text">
-          <span class="cap label">{data.kind}</span>
+          <div class="tile-head">
+            <span class="cap label">{data.kind}</span>
+            {data.logo && <ProjectLogo logo={data.logo} size={48} />}
+          </div>
           <h3>
             <a class="main" href={href}>
               {data.title}
@@ -49,7 +53,10 @@ const shape = shot ? 'big' : size === 'big' ? 'small' : size;
       </>
     ) : (
       <>
-        <span class="cap label">{data.kind}</span>
+        <div class="tile-head">
+          <span class="cap label">{data.kind}</span>
+          {data.logo && <ProjectLogo logo={data.logo} />}
+        </div>
         <h3>
           <a class="main" href={href}>
             {data.title}

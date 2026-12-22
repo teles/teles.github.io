@@ -4,6 +4,9 @@ kind: App
 summary: "Connect your GitHub and build a nostalgic social profile: import repos, get scraps, join communities."
 description: Connect your GitHub and build a nostalgic social profile to share with friends. Import repos, get scraps, and join communities.
 color: coral
+logo:
+  src: ../../assets/projects/logos/gitkut.png
+  shape: icon
 order: 6
 shelf: big
 url: https://gitkut.com

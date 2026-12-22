@@ -4,6 +4,9 @@ kind: App
 summary: A Markdown editor built with React and Tailwind CSS.
 description: A Markdown editor built with React and Tailwind CSS, offering editing, preview and export of Markdown content with customizable styles.
 color: blue
+logo:
+  src: ../../assets/projects/logos/taildown.svg
+  shape: wide
 order: 22
 url: https://taildown.github.io
 linkLabel: taildown.github.io

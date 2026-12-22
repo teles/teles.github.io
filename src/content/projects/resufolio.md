@@ -4,6 +4,9 @@ kind: Template
 summary: A Next.js app that generates resumes from JSON data.
 description: Resufolio is a Next.js application that generates resumes from JSON data, offering a simple and customizable solution for creating professional resumes.
 color: surface
+logo:
+  src: ../../assets/projects/logos/resufolio.svg
+  shape: mark
 order: 23
 url: https://github.com/resufolio
 linkLabel: GitHub

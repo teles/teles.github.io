@@ -4,6 +4,9 @@ kind: App
 summary: Group pomodoro on one shared clock. Rooms by link for 2 to 8 people, no sign-up.
 description: Group pomodoro on one shared clock. Share a link and focus together, no sign-up.
 color: coral
+logo:
+  src: ../../assets/projects/logos/pairmodoro.svg
+  shape: mark
 order: 1
 shelf: big
 url: https://pairmodoro.com

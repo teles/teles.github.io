@@ -4,6 +4,9 @@ kind: Dev tool
 summary: A visual editor for Content Security Policy headers, with real-time security evaluation.
 description: A visual editor for Content Security Policy (CSP) headers with real-time security evaluation, templates and shareable configurations.
 color: blue
+logo:
+  src: ../../assets/projects/logos/visual-csp.svg
+  shape: icon
 order: 3
 shelf: small
 url: https://visual-csp.pages.dev

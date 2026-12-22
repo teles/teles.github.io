@@ -4,6 +4,9 @@ kind: Library
 summary: A library under 1KB to mix several arrays in a custom order.
 description: ArrayMixer is a lightweight JavaScript library (under 1KB) that enables custom ordering of multiple arrays effortlessly, perfect for Node.js and web projects.
 color: surface
+logo:
+  src: ../../assets/projects/logos/array-mixer.svg
+  shape: wide
 order: 20
 url: https://www.npmjs.com/package/array-mixer
 linkLabel: npm

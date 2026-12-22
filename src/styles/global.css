@@ -503,6 +503,57 @@ a.tile:hover {
   font-weight: 600;
   font-size: 14px;
 }
+/* Kind on the left, logo on the right. The height is reserved on every tile,
+   so titles line up in a row even when a project has no logo. */
+.tile-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+}
+.tile--big .tile-head {
+  min-height: 48px;
+}
+.logo {
+  --logo: 44px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--logo);
+  overflow: hidden;
+  border-radius: calc(var(--logo) * 0.23);
+}
+.logo img {
+  display: block;
+  width: auto;
+  height: 100%;
+}
+.logo--mark,
+.logo--wide {
+  background: #fff;
+}
+.logo--mark {
+  width: var(--logo);
+  padding: calc(var(--logo) * 0.1);
+}
+.logo--mark img {
+  width: 100%;
+  object-fit: contain;
+}
+.logo--wide {
+  padding: calc(var(--logo) * 0.14) calc(var(--logo) * 0.2);
+}
+.logo--icon {
+  width: var(--logo);
+  /* A faint light edge, so a dark icon still reads on a dark tile. */
+  box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.18);
+}
+.logo--icon img {
+  width: 100%;
+  object-fit: cover;
+}
 .tile h3 {
   font-size: 30px;
   line-height: 1.05;
@@ -986,6 +1037,10 @@ a.tile:hover {
   flex-direction: column;
   gap: 12px;
 }
+.project-hero .text > .logo {
+  align-self: flex-start;
+  margin-bottom: 8px;
+}
 .project-hero .tagline {
   max-width: 28em;
   font-size: 20px;
@@ -1110,6 +1165,14 @@ a.next {
   gap: 12px 24px;
   padding: 28px 32px;
   text-decoration: none;
+}
+.next .lead,
+.post .card .lead {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 18px;
 }
 .next .text {
   display: flex;

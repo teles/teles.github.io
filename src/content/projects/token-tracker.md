@@ -4,6 +4,9 @@ kind: App
 summary: Track token quota usage across billing cycles and see whether it will last until reset.
 description: A web app to monitor token quota usage across billing cycles. Register cumulative daily consumption, plan future on and off days, and predict whether your quota will last until reset.
 color: strong
+logo:
+  src: ../../assets/projects/logos/token-tracker.svg
+  shape: icon
 order: 9
 shelf: mini
 url: https://token-tracker.pages.dev

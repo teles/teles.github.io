@@ -4,6 +4,9 @@ kind: List
 summary: A curated list of SEO links.
 description: A curated list of high-quality SEO resources, tools and articles, kept on GitHub with the help of the community.
 color: blue
+logo:
+  src: ../../assets/projects/logos/awesome-seo.svg
+  shape: wide
 order: 8
 shelf: mini
 url: https://github.com/teles/awesome-seo

@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { getEntry, render } from 'astro:content';
 import avatar from '../../assets/avatar.png';
 import Icon from '../../components/Icon.astro';
+import ProjectLogo from '../../components/ProjectLogo.astro';
 import Base from '../../layouts/Base.astro';
 import { formatDate, getPosts, getProfile, isoDate, postPath, projectPath, readingTime, type Post } from '../../lib/content';
 import { ids, postNode } from '../../lib/schema';
@@ -55,12 +56,15 @@ const project = data.project ? await getEntry(data.project) : undefined;
     {
       project && (
         <div class="tile card" data-color="surface" lang={SITE.lang}>
-          <span class="text">
-            <span class="cap label">The project</span>
-            <a class="main" href={projectPath(project)}>
-              {project.data.title}
-            </a>
-            <span class="desc">{project.data.summary}</span>
+          <span class="lead">
+            {project.data.logo && <ProjectLogo logo={project.data.logo} size={52} />}
+            <span class="text">
+              <span class="cap label">The project</span>
+              <a class="main" href={projectPath(project)}>
+                {project.data.title}
+              </a>
+              <span class="desc">{project.data.summary}</span>
+            </span>
           </span>
           <Icon name="right" size={28} />
         </div>

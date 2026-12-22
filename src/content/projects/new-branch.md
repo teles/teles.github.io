@@ -4,6 +4,9 @@ kind: Git tool
 summary: Generate and create standardized git branch names from a pattern.
 description: A composable CLI to generate and create standardized Git branch names using a pattern and a transform pipeline.
 color: green
+logo:
+  src: ../../assets/projects/logos/new-branch.svg
+  shape: mark
 order: 5
 shelf: small
 url: https://teles.github.io/new-branch/

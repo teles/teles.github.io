@@ -4,6 +4,9 @@ kind: PWA
 summary: "A push-up challenge: boop the screen with your nose on every rep."
 description: A push-up app with games. Put the phone on the floor and boop the screen with your nose on every rep.
 color: surface
+logo:
+  src: ../../assets/projects/logos/boopups.png
+  shape: icon
 order: 2
 shelf: small
 spin: Push-ups counted by booping the screen with your nose.

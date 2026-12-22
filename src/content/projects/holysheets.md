@@ -4,6 +4,9 @@ kind: Library
 summary: Read and write Google Sheets from TypeScript with a Prisma-like syntax.
 description: A TypeScript library that simplifies the process of interacting with the Google Sheets API, offering tools for reading and writing data with a Prisma-like syntax.
 color: surface
+logo:
+  src: ../../assets/projects/logos/holysheets.svg
+  shape: mark
 order: 7
 shelf: mini
 url: https://holysheets.io/

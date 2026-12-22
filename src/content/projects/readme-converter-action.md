@@ -4,6 +4,9 @@ kind: CI tool
 summary: A GitHub Action that turns the links of a README into Chrome bookmarks, CSV and JSON.
 description: Readme Converter Action is a GitHub Action that reads the content of a README.md file from any repository and transforms it into HTML Chrome bookmarks, CSV, and JSON files.
 color: coral
+logo:
+  src: ../../assets/projects/logos/readme-converter-action.svg
+  shape: wide
 order: 21
 url: https://github.com/teles/readme-converter-action
 linkLabel: GitHub

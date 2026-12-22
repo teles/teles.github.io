@@ -79,6 +79,8 @@ const projects = defineCollection({
        * wide = a wordmark, icon = an app icon that has its own background.
        */
       logo: z.object({ src: image(), shape: z.enum(['mark', 'wide', 'icon']).default('mark') }).optional(),
+      /** A CSS pattern drawn in the top right corner of the tile. Meant for projects that have no logo. */
+      pattern: z.enum(['dots', 'rings', 'grid', 'squares', 'stripes']).optional(),
       /** The small drawing at the bottom of a tile. */
       specimen: z
         .object({

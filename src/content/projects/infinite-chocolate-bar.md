@@ -4,6 +4,7 @@ kind: CSS toy
 summary: An infinite chocolate bar, animated with nothing but CSS.
 description: A pure CSS experiment that creates an infinite chocolate bar with a smooth animation effect, built with SASS and CSS animations.
 color: strong
+pattern: grid
 order: 25
 url: https://codepen.io/teles/pen/RNdqGj
 linkLabel: CodePen

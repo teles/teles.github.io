@@ -4,6 +4,7 @@ kind: CSS toy
 summary: A car parallel parks using nothing but CSS.
 description: A pure CSS experiment where a car parallel parks between two others, using only CSS animations and transitions.
 color: green
+pattern: stripes
 order: 10
 shelf: mini
 url: https://codepen.io/teles/pen/gbKeLR

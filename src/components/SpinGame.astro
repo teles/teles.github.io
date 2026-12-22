@@ -4,8 +4,6 @@
  * visitor stops them one by one. Three of the same colour is a real project.
  * A project joins the game when its Markdown file has a `spin` line.
  */
-import { Image } from 'astro:assets';
-import avatar from '../assets/avatar.png';
 import Icon from './Icon.astro';
 import { projectPath, type Project } from '../lib/content';
 
@@ -35,8 +33,6 @@ const bands = [
       data-start={JSON.stringify(start)}
       style={`--spin-end: ${15 - 70 * (count + 1)}%;`}
     >
-      <span class="spin-halo" aria-hidden="true" />
-      <Image class="spin-face" src={avatar} alt="" width={256} loading="eager" />
       <section class="spin-panel" aria-labelledby="spin-title">
         <div>
           <span class="cap label">Pick one up</span>

@@ -4,6 +4,7 @@ kind: CI tool
 summary: Semantic release automation for GitHub Actions with zero runtime dependencies. Written in Bash.
 description: Zero-runtime-dependency semantic release automation for GitHub Actions, written in Bash and based on Conventional Commits.
 color: strong
+pattern: rings
 order: 4
 shelf: small
 url: https://zero-release.github.io/

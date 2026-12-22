@@ -17,7 +17,7 @@ const shot = size === 'big' ? data.screenshot : undefined;
 const shape = shot ? 'big' : size === 'big' ? 'small' : size;
 ---
 
-<article class:list={['tile', `tile--${shape}`]} data-color={data.color} {...attributes}>
+<article class:list={['tile', `tile--${shape}`]} data-color={data.color} data-pattern={data.pattern} {...attributes}>
   {
     shot ? (
       <>

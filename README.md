@@ -50,6 +50,7 @@ The write-up, in plain Markdown.
 Optional fields:
 
 - `logo` (`src`, `shape`) shows the project's logo as a badge on its tile, on its page and in the cards that link to it. Put the file in `src/assets/projects/logos/`. `shape` is `mark` for a drawing with no background (it goes on a white plate), `wide` for a wordmark, or `icon` for an app icon that already has its own background.
+- `pattern: dots | rings | grid | squares | stripes` draws a CSS pattern in the top right corner of the tile. Meant for projects that have no logo.
 - `shelf: big | small | mini` puts the project on the home page shelf. Without it, the project only shows on `/projects/`.
 - `spin: A short line.` adds the project to the strip game in the home page hero.
 - `specimen` draws a small visual on the tile: `chip` (a code-like label), `stars`, `meter`, `park` or `boop`.

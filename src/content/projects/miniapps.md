@@ -4,6 +4,7 @@ kind: Collection
 summary: A work-in-progress collection of small web apps built with Alpine.js.
 description: MiniApps is a work in progress collection of small web applications built with Alpine.js, showcasing the power and flexibility of this lightweight JavaScript framework.
 color: green
+pattern: squares
 order: 24
 url: https://teles.dev.br/miniapps/
 linkLabel: Live demo

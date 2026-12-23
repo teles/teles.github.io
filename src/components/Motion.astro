@@ -1,0 +1,21 @@
+---
+/**
+ * An animated picture (animated WebP or GIF). The file is served as it is, so
+ * it keeps its frames. Visitors who ask for less motion get the still instead.
+ */
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  still?: ImageMetadata;
+  alt: string;
+  loading?: 'lazy' | 'eager';
+  class?: string;
+}
+const { src, still, alt, loading = 'lazy', class: className } = Astro.props;
+---
+
+<picture class:list={['motion', className]}>
+  {still && <source media="(prefers-reduced-motion: reduce)" srcset={still.src} />}
+  <img src={src.src} alt={alt} width={src.width} height={src.height} loading={loading} decoding="async" />
+</picture>

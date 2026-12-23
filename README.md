@@ -51,7 +51,10 @@ Optional fields:
 
 - `logo` (`src`, `shape`) shows the project's logo as a badge on its tile, on its page and in the cards that link to it. Put the file in `src/assets/projects/logos/`. `shape` is `mark` for a drawing with no background (it goes on a white plate), `wide` for a wordmark, or `icon` for an app icon that already has its own background.
 - `pattern: dots | rings | grid | squares | stripes` draws a CSS pattern in the top right corner of the tile. Meant for projects that have no logo.
-- `shelf: big | small | mini` puts the project on the home page shelf. Without it, the project only shows on `/projects/`.
+- `shelf: big | small | mini` puts the project on the home page shelf.
+- `mascot` gives the project page a character: its picture goes beside the title and it gets a section with `moods` and `outfits`. `src` can be an animated WebP or GIF; `still` is the picture shown to visitors who ask for less motion.
+- `screens` shows phone screenshots side by side, with `more` for the names that have no picture.
+- `cards` is a row of small pictures with a name under each. Without it, the project only shows on `/projects/`.
 - `spin: A short line.` adds the project to the strip game in the home page hero.
 - `specimen` draws a small visual on the tile: `chip` (a code-like label), `stars`, `meter`, `park` or `boop`.
 - `screenshot` (`src`, `alt`) shows an image on the tile and at the top of the project page. Put the image in `src/assets/projects/` and point to it with a relative path, such as `../../assets/projects/my-project.jpg`. Astro resizes and converts it.

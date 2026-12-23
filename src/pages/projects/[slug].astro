@@ -2,6 +2,7 @@
 import { getImage, Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Icon from '../../components/Icon.astro';
+import Motion from '../../components/Motion.astro';
 import ProjectLogo from '../../components/ProjectLogo.astro';
 import Base from '../../layouts/Base.astro';
 import { getProjects, projectPath, type Project } from '../../lib/content';
@@ -24,6 +25,7 @@ const data = project.data;
 const { Content } = await render(project);
 const hasBody = Boolean(project.body?.trim());
 const picture = data.screenshot ?? data.cover;
+const { mascot, screens, cards } = data;
 const shared = picture ? await getImage({ src: picture.src, width: 1200 }) : undefined;
 // Structured data still gets a picture when the logo is all there is.
 const logoImage = !picture && data.logo ? await getImage({ src: data.logo.src, height: 512 }) : undefined;
@@ -53,7 +55,7 @@ const links = [
       All projects
     </a>
 
-    <header class="project-hero" data-color={data.color === 'surface' ? 'surface' : data.color}>
+    <header class:list={['project-hero', mascot && 'project-hero--mascot']} data-color={data.color === 'surface' ? 'surface' : data.color}>
       <div class="top">
         <div class="text">
           {data.logo && !data.cover && <ProjectLogo logo={data.logo} size={64} />}
@@ -73,6 +75,7 @@ const links = [
             </div>
           )
         }
+        {mascot && <Motion class="mascot" src={mascot.src} still={mascot.still} alt={mascot.alt} loading="eager" />}
       </div>
       {
         picture && (
@@ -117,6 +120,46 @@ const links = [
     }
 
     {
+      screens && (
+        <section class="block" aria-labelledby="screens-title">
+          <div class="block-head">
+            <h2 class="h2 h2--m" id="screens-title">
+              {screens.title}
+            </h2>
+            {screens.text && <p class="lead">{screens.text}</p>}
+          </div>
+          <ul class="phones" tabindex="0" aria-labelledby="screens-title" style={`--n: ${screens.items.length};`}>
+            {screens.items.map((item) => (
+              <li>
+                <figure class="phone">
+                  <Image src={item.src} alt={item.alt} widths={[200, 300, 400, item.src.width]} sizes="200px" />
+                  <figcaption>
+                    <strong>{item.title}</strong>
+                    {item.caption && <span>{item.caption}</span>}
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+          {
+            screens.more.length > 0 && (
+              <div class="more">
+                <span class="cap label" id="screens-more">
+                  {screens.moreLabel}
+                </span>
+                <ul class="tags" aria-labelledby="screens-more">
+                  {screens.more.map((name) => (
+                    <li>{name}</li>
+                  ))}
+                </ul>
+              </div>
+            )
+          }
+        </section>
+      )
+    }
+
+    {
       data.features.length > 0 && (
         <>
           <h2 class="h2 h2--m">What it does</h2>
@@ -129,6 +172,74 @@ const links = [
             ))}
           </div>
         </>
+      )
+    }
+
+    {
+      mascot && (mascot.moods.length > 0 || mascot.outfits.length > 0) && (
+        <section class="cast" data-color="blue" aria-labelledby="cast-title">
+          <div class="block-head">
+            <h2 class="h2 h2--m" id="cast-title">
+              {mascot.title}
+            </h2>
+            {mascot.text && <p class="lead">{mascot.text}</p>}
+          </div>
+          {
+            mascot.moods.length > 0 && (
+              <div class="moods">
+                {mascot.moods.map((mood) => (
+                  <figure class="mood" data-color="surface">
+                    <Motion src={mood.src} still={mood.still} alt={mood.alt} />
+                    <figcaption>
+                      <h3>{mood.title}</h3>
+                      <p>{mood.text}</p>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            )
+          }
+          {
+            mascot.outfits.length > 0 && (
+              <div class="outfits">
+                <div class="outfits-head">
+                  <h3 id="outfits-title">{mascot.outfitsTitle}</h3>
+                  {mascot.outfitsText && <p>{mascot.outfitsText}</p>}
+                </div>
+                <ul aria-labelledby="outfits-title" style={`--n: ${mascot.outfits.length};`}>
+                  {mascot.outfits.map((item) => (
+                    <li>
+                      <Image src={item.src} alt={item.alt} widths={[160, 320, item.src.width]} sizes="160px" />
+                      <strong>{item.name}</strong>
+                      {item.note && <span class="cap">{item.note}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
+          }
+        </section>
+      )
+    }
+
+    {
+      cards && (
+        <section class="block" aria-labelledby="cards-title">
+          <div class="block-head">
+            <h2 class="h2 h2--m" id="cards-title">
+              {cards.title}
+            </h2>
+            {cards.text && <p class="lead">{cards.text}</p>}
+          </div>
+          <ul class="cards" aria-labelledby="cards-title" style={`--n: ${cards.items.length};`}>
+            {cards.items.map((item) => (
+              <li data-color="surface">
+                <Image src={item.src} alt="" widths={[120, 240, item.src.width]} sizes="120px" />
+                <span>{item.name}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
       )
     }
 

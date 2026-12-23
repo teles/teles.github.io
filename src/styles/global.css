@@ -1078,6 +1078,33 @@ a.tile:hover {
   font-size: 20px;
   line-height: 1.45;
 }
+/* A project with a mascot: the mascot stands beside the title. */
+.project-hero--mascot .top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+  grid-template-areas: 'text mascot' 'buttons mascot';
+  align-items: center;
+}
+.project-hero--mascot .text {
+  grid-area: text;
+  align-self: end;
+}
+.project-hero--mascot .btn-row {
+  grid-area: buttons;
+  align-self: start;
+}
+.project-hero .mascot {
+  grid-area: mascot;
+}
+.motion {
+  display: block;
+  min-width: 0;
+}
+.motion img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 .shot--hero {
   aspect-ratio: var(--ratio, 1440 / 641);
   border-radius: 18px;
@@ -1147,6 +1174,183 @@ a.tile:hover {
   font-size: 15px;
   color: var(--t2);
 }
+/* A titled block of the project page. */
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 28px;
+}
+/* The plain heading that follows one of these blocks keeps the same air above it. */
+.block + .h2,
+.cast + .h2 {
+  padding-top: 28px;
+}
+.block-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.block-head .lead {
+  max-width: 34em;
+}
+
+/* Phone screenshots in a row; on a narrow screen the row scrolls sideways. */
+.phones {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+}
+.phone {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+}
+.phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 6px solid #141414;
+  border-radius: 26px;
+  background: #141414;
+  box-shadow: 0 0 0 2px var(--text);
+}
+.phone figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--text2);
+}
+.phone figcaption strong {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+/* The mascot's own section: a coloured panel with cards inside. */
+.cast {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-top: 28px;
+  padding: 40px;
+  border-radius: 28px;
+}
+.cast .lead {
+  color: var(--t2);
+}
+.moods {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(220px, 30%), 1fr));
+  gap: 20px;
+}
+.mood {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 16px 24px 24px;
+  border-radius: 24px;
+}
+.mood .motion {
+  align-self: center;
+  width: min(100%, 240px);
+}
+.mood h3 {
+  font-size: 22px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.mood p {
+  padding-top: 6px;
+  font-size: 15px;
+  color: var(--t2);
+}
+.outfits {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.outfits-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+.outfits-head h3 {
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.outfits ul {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr));
+  gap: 20px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.outfits li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+.outfits img {
+  display: block;
+  width: min(100%, 160px);
+  height: auto;
+  margin-bottom: 8px;
+}
+.outfits strong {
+  font-family: var(--font-heading);
+  font-size: 17px;
+}
+.outfits .cap {
+  font-size: 12px;
+}
+
+/* Small picture cards in a row. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 8), minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cards li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 8px 14px;
+  border-radius: 18px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+}
+.cards img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .gallery {
   display: flex;
   flex-wrap: wrap;
@@ -1534,11 +1738,63 @@ a.next {
 
 /* ------------------------------------------------------------ small screens */
 @media (max-width: 900px) {
+  .project-hero--mascot .top {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'text' 'buttons' 'mascot';
+  }
+  .project-hero .mascot {
+    justify-self: center;
+    width: min(100%, 360px);
+  }
+  .phones {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 190px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding-bottom: 12px;
+  }
+  .phones li {
+    scroll-snap-align: start;
+  }
+  .cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
   .car {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 560px) {
+  .project-hero .mascot {
+    margin-top: -20px;
+  }
+  .cast {
+    padding: 24px 20px;
+  }
+  /* One column: the picture goes beside the text, so three cards stay short. */
+  .mood {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px 14px 10px;
+  }
+  .mood .motion {
+    flex: none;
+    width: 104px;
+  }
+  .mood h3 {
+    font-size: 20px;
+  }
+  .outfits ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .cards {
+    gap: 8px;
+  }
+  .cards li {
+    padding: 8px 4px 10px;
+    font-size: 12px;
+  }
   /* One column: keep the dots above the text, behind the menu only. */
   body::before {
     height: 150px;

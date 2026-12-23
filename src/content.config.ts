@@ -107,6 +107,52 @@ const projects = defineCollection({
         .array(z.object({ title: z.string(), text: z.string(), color: color.default('surface') }))
         .default([]),
       gallery: z.array(z.object({ src: image(), alt: z.string(), caption: z.string() })).default([]),
+      /**
+       * The project's mascot. Its picture goes beside the title, and it gets a
+       * section of its own. `src` can be an animated WebP or GIF; `still` is
+       * what visitors who ask for less motion see.
+       */
+      mascot: z
+        .object({
+          src: image(),
+          still: image().optional(),
+          alt: z.string(),
+          title: z.string(),
+          text: z.string().optional(),
+          moods: z
+            .array(
+              z.object({
+                title: z.string(),
+                text: z.string(),
+                src: image(),
+                still: image().optional(),
+                alt: z.string(),
+              }),
+            )
+            .default([]),
+          outfitsTitle: z.string().default('Outfits'),
+          outfitsText: z.string().optional(),
+          outfits: z.array(z.object({ src: image(), alt: z.string(), name: z.string(), note: z.string().optional() })).default([]),
+        })
+        .optional(),
+      /** Phone screenshots, shown side by side in phone frames. `more` lists what has no picture. */
+      screens: z
+        .object({
+          title: z.string(),
+          text: z.string().optional(),
+          items: z.array(z.object({ src: image(), alt: z.string(), title: z.string(), caption: z.string().optional() })),
+          moreLabel: z.string().default('More'),
+          more: z.array(z.string()).default([]),
+        })
+        .optional(),
+      /** A row of small pictures with a name under each: characters, stickers, icons. */
+      cards: z
+        .object({
+          title: z.string(),
+          text: z.string().optional(),
+          items: z.array(z.object({ src: image(), name: z.string() })),
+        })
+        .optional(),
       cta: z.object({ title: z.string(), text: z.string(), links: z.array(link) }).optional(),
       /** Line shown on the home game strip. Setting it puts the project in the game. */
       spin: z.string().optional(),

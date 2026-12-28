@@ -19,6 +19,7 @@ language: TypeScript
 schema:
   type: WebApplication
   free: true
+draft: true
 ---
 
 In the world of web development, creating and managing Markdown content can often be a cumbersome task. That's why I created [Taildown](https://taildown.github.io) - a simple yet powerful Markdown editor built with React and Tailwind CSS**.**

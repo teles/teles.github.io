@@ -18,6 +18,7 @@ tags: [React, Next.js, TypeScript]
 language: TypeScript
 schema:
   type: SoftwareSourceCode
+draft: true
 ---
 
 Resufolio is a Next.js application that generates resumes from JSON data, offering a simple and customizable solution for creating professional resumes.

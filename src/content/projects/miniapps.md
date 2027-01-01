@@ -6,7 +6,7 @@ description: MiniApps is a work in progress collection of small web applications
 color: green
 pattern: squares
 order: 24
-url: https://teles.dev.br/miniapps/
+url: https://microapps.pages.dev/
 linkLabel: Live demo
 repo: https://github.com/teles/miniapps
 cover:
